@@ -484,7 +484,28 @@ export class RestClient<TMiddleware extends RestMiddleware = NoopMiddleware> {
 			finalFetchOptions.body = JSON.stringify(body);
 		}
 
-		const request = await fetch(url.toString(), finalFetchOptions).finally(() => clearTimeout(timeout));
+		let request: Response;
+		try {
+			request = await fetch(url.toString(), finalFetchOptions);
+		} catch (error) {
+			if (error instanceof Error) {
+				// some rejections (DOMException from aborts) expose `message` as a getter only
+				const suffix = ` (${method} ${this.baseUrl}${path})`;
+				try {
+					error.message += suffix;
+				} catch {
+					Object.defineProperty(error, "message", {
+						value: error.message + suffix,
+						configurable: true,
+						enumerable: false,
+						writable: true,
+					});
+				}
+			}
+			throw error;
+		} finally {
+			clearTimeout(timeout);
+		}
 
 		if (!request.ok) {
 			const response = (await request.json().catch(() => null)) as LavalinkRestError | null;
