@@ -488,8 +488,6 @@ export class RestClient<TMiddleware extends RestMiddleware = NoopMiddleware> {
 		try {
 			request = await fetch(url.toString(), finalFetchOptions);
 		} catch (error) {
-			// Transport failures reach callers as bare "fetch failed" or "The operation was aborted",
-			// with no hint of which node or endpoint produced them
 			if (error instanceof Error) {
 				// some rejections (DOMException from aborts) expose `message` as a getter only
 				const suffix = ` (${method} ${this.baseUrl}${path})`;
