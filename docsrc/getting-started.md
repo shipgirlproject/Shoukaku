@@ -22,13 +22,13 @@ Shoukaku is a stable, powerful and updated wrapper around [Lavalink](https://lav
 1. Install Shoukaku using your favorite package manager.
 
 ```console
-npm i shipgirlproject/Shoukaku#master
+npm i shoukaku
 ```
 
 2. Import the library
 
 ```ts
-import { Client } from "discord.js";
+import { Client, GatewayIntentBits } from "discord.js";
 import { Shoukaku, Connectors } from "shoukaku";
 ```
 
@@ -49,7 +49,7 @@ const Nodes = [
 **Discord.js**
 
 ```ts
-const client = new Client();
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates] });
 const shoukaku = new Shoukaku(new Connectors.DiscordJS(client), Nodes);
 ```
 
