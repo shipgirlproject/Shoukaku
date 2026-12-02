@@ -58,7 +58,7 @@ new Shoukaku(new Connectors.DiscordJS(client), Nodes, Options);
 | reconnectInterval      | number                 | 5        | Timeout between reconnects                                                                | In seconds               |
 | restTimeout            | number                 | 60       | Maximum amount of time to wait for rest lavalink api requests                             | In seconds               |
 | moveOnDisconnect       | boolean                | false    | Whether to move players to a different lavalink node when a node disconnects              |                          |
-| userAgent              | string                 | (auto)   | Changes the user-agent used for lavalink requests                                         | Not recommeded to change |
+| userAgent              | string                 | (auto)   | Changes the user-agent used for lavalink requests                                         | Not recommended to change |
 | structures             | Object{rest?, player?} | {}       | Custom structures for shoukaku to use                                                     |                          |
 | voiceConnectionTimeout | number                 | 15       | Maximum amount of time to wait for a join voice channel command                           | In seconds               |
 | nodeResolver           | function               | function | Custom node resolver if you want to have your own method of getting the ideal node        |                          |
