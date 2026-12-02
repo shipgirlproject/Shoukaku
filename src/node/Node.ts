@@ -14,69 +14,211 @@ import type {
 } from "../guild/Player.js";
 import { Rest } from "./Rest.js";
 
+/**
+ * Dispatched by Lavalink upon successful connection and authorization
+ * @see https://lavalink.dev/api/websocket.html#ready-op
+ */
 export interface Ready {
 	op: OpCodes.READY;
+	/**
+	 * Whether this session was resumed
+	 */
 	resumed: boolean;
+	/**
+	 * The Lavalink session ID of this connection (not to be confused with a Discord voice session id)
+	 */
 	sessionId: string;
 }
 
 export interface NodeMemory {
+	/**
+	 * Amount of reservable memory in bytes
+	 */
 	allocated: number;
+	/**
+	 * Amount of free memory in bytes
+	 */
 	free: number;
+	/**
+	 * Amount of reservable memory in bytes
+	 */
 	reservable: number;
+	/**
+	 * Amount of used memory in bytes
+	 */
 	used: number;
 }
 
 export interface NodeFrameStats {
+	/**
+	 * Difference between sent frames and the expected number of frames, the expected
+	 * number of frames is 3000 (1 every 20 ms) per player, a negative deficit means
+	 * too many frames were sent, a positive deficit means not enough frames were sent
+	 */
 	deficit: number;
+	/**
+	 * Number of frames that were nulled
+	 */
 	nulled: number;
+	/**
+	 * Number of frames sent to Discord
+	 */
 	sent: number;
 }
 
 export interface NodeCpu {
+	/**
+	 * Number of CPU cores the node has
+	 */
 	cores: number;
+	/**
+	 * Lavalink CPU usage of the node relative to a single core, between `0.0` and `1.0`
+	 *
+	 * @see https://github.com/lavalink-devs/Lavalink/blob/master/LavalinkServer/src/main/java/lavalink/server/io/StatsCollector.kt#L96
+	 */
 	lavalinkLoad: number;
+	/**
+	 * Total CPU usage of the node, between `0.0` and `1.0`
+	 *
+	 * @see https://www.oshi.ooo/oshi-core/apidocs/com.github.oshi.common/oshi/hardware/CentralProcessor.html#getSystemCpuLoadBetweenTicks(long%5B%5D)
+	 */
 	systemLoad: number;
 }
 
+/**
+ * Statistics for Lavalink Node
+ * @see https://lavalink.dev/api/websocket.html#stats-object
+ */
 export interface Stats {
+	/**
+	 * CPU statistics
+	 */
 	cpu: NodeCpu;
+	/**
+	 * Frame statistics, null if the node has no players
+	 */
 	frameStats: NodeFrameStats | null;
+	/**
+	 * Memory statistics
+	 */
 	memory: NodeMemory;
 	op: OpCodes.STATS;
+	/**
+	 * Number of players connected to the node
+	 */
 	players: number;
+	/**
+	 * Number of players playing a track
+	 */
 	playingPlayers: number;
+	/**
+	 * Uptime of the node in milliseconds
+	 */
 	uptime: number;
 }
 
+/**
+ * Parsed semver
+ * @see https://semver.org/spec/v2.0.0.html
+ * @see https://lavalink.dev/api/rest.html#version-object
+ */
 export interface NodeInfoVersion {
+	/**
+	 * Build metadata as a dot separated list of identifiers
+	 */
 	build?: string;
+	/**
+	 * Major version
+	 */
 	major: number;
+	/**
+	 * Minor version
+	 */
 	minor: number;
+	/**
+	 * Patch version
+	 */
 	patch: number;
+	/**
+	 * Pre-release version as a dot separated list of identifiers
+	 */
 	preRelease?: string;
+	/**
+	 * Full version string
+	 */
 	semver: string;
 }
 
+/**
+ * Lavalink Git information
+ * @see https://lavalink.dev/api/rest.html#git-object
+ */
 export interface NodeInfoGit {
+	/**
+	 * Branch of build
+	 */
 	branch: string;
+	/**
+	 * Commit hash of build
+	 */
 	commit: string;
+	/**
+	 * Millisecond unix timestamp for when the commit was created
+	 */
 	commitTime: number;
 }
 
+/**
+ * Lavalink plugins
+ * @see https://lavalink.dev/api/rest.html#plugin-object
+ */
 export interface NodeInfoPlugin {
+	/**
+	 * Name of the plugin
+	 */
 	name: string;
+	/**
+	 * Version of the plugin
+	 */
 	version: string;
 }
 
+/**
+ * Node information
+ * @see https://lavalink.dev/api/rest.html#get-lavalink-info
+ */
 export interface NodeInfo {
+	/**
+	 * Millisecond unix timestamp when the Lavalink JAR was built
+	 */
 	buildTime: number;
+	/**
+	 * Enabled filters for this server
+	 */
 	filters: string[];
+	/**
+	 * Git information of this Lavalink server
+	 */
 	git: NodeInfoGit;
+	/**
+	 * JVM version this Lavalink server runs on
+	 */
 	jvm: string;
+	/**
+	 * Lavaplayer version being used by this server
+	 */
 	lavaplayer: string;
+	/**
+	 * Enabled plugins for this server
+	 */
 	plugins: NodeInfoPlugin[];
+	/**
+	 * Enabled source managers for this server
+	 */
 	sourceManagers: string[];
+	/**
+	 * Version of this Lavalink server
+	 */
 	version: NodeInfoVersion;
 }
 
