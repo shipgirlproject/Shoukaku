@@ -58,7 +58,7 @@ new Shoukaku(new Connectors.OceanicJS(client), servers, options);
 
 ```ts
 import { Shoukaku, Connectors } from "shoukaku";
-new Shoukaku(new Connectors.DiscordJS(client), servers, options);
+new Shoukaku(new Connectors.Seyfert(client), servers, options);
 ```
 
 ## Creating connectors
