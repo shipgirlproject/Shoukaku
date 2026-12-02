@@ -6,8 +6,16 @@ import type { FnOrVal, HintedString, PluginRequirement, TField, TReturnType } fr
 import type { FilterOptions } from "../guild/Player.js";
 import type { Node, NodeInfo, NodeInfoPlugin, Stats } from "./Node.js";
 
+/**
+ * Severity of a Lavalink exception
+ * @see https://lavalink.dev/api/websocket.html#severity
+ */
 export type Severity = "common" | "fault" | "suspicious";
 
+/**
+ * Type of resource loaded / status code
+ * @see https://lavalink.dev/api/rest.html#load-result-type
+ */
 export enum LoadType {
 	EMPTY = "empty",
 	ERROR = "error",
@@ -16,138 +24,408 @@ export enum LoadType {
 	TRACK = "track",
 }
 
+
+/**
+ * Represents a Lavalink track
+ * @see https://lavalink.dev/api/rest.html#track
+ */
 export interface Track {
+	/**
+     * Base64 encoded track data
+     */
 	encoded: string;
+	/**
+     * Track information
+     * @see https://lavalink.dev/api/rest.html#track-info
+     */
 	info: {
+		/**
+         * Track artwork url
+         */
 		artworkUrl?: string;
+		/**
+         * Track author
+         */
 		author: string;
+		/**
+         * Track identifier
+         */
 		identifier: string;
+		/**
+         * Whether the track is seekable
+         */
 		isSeekable: boolean;
+		/**
+         * Whether the track is a (live)stream
+         */
 		isStream: boolean;
+		/**
+         * Track ISRC
+         * @see https://en.wikipedia.org/wiki/International_Standard_Recording_Code
+         */
 		isrc?: string;
+		/**
+         * Track length in milliseconds
+         */
 		length: number;
+		/**
+         * Track position in milliseconds
+         */
 		position: number;
+		/**
+         * Track source name
+         */
 		sourceName: string;
+		/**
+         * Track title
+         */
 		title: string;
+		/**
+         * Track uri
+         */
 		uri?: string;
 	};
+	/**
+     * Additional track info provided by plugins
+     */
 	pluginInfo: unknown;
 }
 
+/**
+ * Represents a Lavalink playlist
+ * @see https://lavalink.dev/api/rest.html#playlist-result-data
+ */
 export interface Playlist {
+	/**
+     * Base64 encoded playlist data
+     */
 	encoded: string;
+	/**
+     * Playlist information
+     * @see https://lavalink.dev/api/rest.html#playlist-info
+     */
 	info: {
+		/**
+         * Name of the playlist
+         */
 		name: string;
+		/**
+         * The selected track of the playlist (-1 if no track is selected)
+         */
 		selectedTrack: number;
 	};
+	/**
+     * Additional playlist info provided by plugins
+     */
 	pluginInfo: unknown;
+	/**
+     * Tracks in the playlist
+     */
 	tracks: Track[];
 }
 
+/**
+ * Represents a Lavalink exception
+ */
 export interface Exception {
+	/**
+     * Cause of the exception
+     */
 	cause: string;
+	/**
+     * Message of the exception
+     */
 	message: string;
+	/**
+     * Severity of the exception
+     * @see https://lavalink.dev/api/websocket.html#severity
+     */
 	severity: Severity;
 }
 
+/**
+ * Track loading result when a track has been resolved
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export interface TrackResult {
+	/**
+     * Track object with loaded track
+     */
 	data: Track;
 	loadType: LoadType.TRACK;
 }
 
+/**
+ * Track loading result when a playlist has been resolved
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export interface PlaylistResult {
+	/**
+     * Playlist object with loaded playlist
+     */
 	data: Playlist;
 	loadType: LoadType.PLAYLIST;
 }
 
+/**
+ * Track loading result when a search query has been resolved
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export interface SearchResult {
+	/**
+     * Array of Track objects from the search result
+     */
 	data: Track[];
 	loadType: LoadType.SEARCH;
 }
 
+/**
+ * Track loading result when there is no result
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export interface EmptyResult {
+	/**
+     * Empty object
+     */
 	data: Record<string, never>;
 	loadType: LoadType.EMPTY;
 }
 
+/**
+ * Track loading result when an error has occured
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export interface ErrorResult {
+	/**
+     * Exception object describing the error
+     */
 	data: Exception;
 	loadType: LoadType.ERROR;
 }
 
+/**
+ * All possible responses on the track loading endpoint
+ * @see https://lavalink.dev/api/rest.html#track-loading-result
+ */
 export type LavalinkResponse = EmptyResult | ErrorResult | PlaylistResult | SearchResult | TrackResult;
 
+/**
+ * Failing IP Address
+ * @see https://lavalink.dev/api/rest#failing-address-object
+ */
 export interface Address {
+	/**
+     * Failing IP address
+     */
 	address: string;
+	/**
+     * Time when the IP address failed as a pretty string
+     * @see https://docs.oracle.com/javase/8/docs/api/java/util/Date.html#toString--
+     */
 	failingTime: string;
+	/**
+     * UNIX timestamp when the IP address failed
+     */
 	failingTimestamp: number;
 }
 
 export interface RoutePlanner {
+	/**
+	 * Type of route planner
+	 * @see https://lavalink.dev/api/rest.html#route-planner-types
+	 */
 	class:
 		| "BalancingIpRoutePlanner"
 		| "NanoIpRoutePlanner"
 		| "RotatingIpRoutePlanner"
 		| "RotatingNanoIpRoutePlanner"
 		| null;
+	/**
+     * Information about the route planner
+     * @see https://lavalink.dev/api/rest.html#details-object
+     */
 	details: {
+		/**
+         * The information in which /64 block IPs are chosen, this number increases on each ban
+         */
 		blockIndex: string;
+		/**
+         * Current IP address being used
+         */
 		currentAddress: string;
+		/**
+         * Current offset in the IP block
+         */
 		currentAddressIndex: string;
+		/**
+         * Array of failing IP addresses
+         * @see https://lavalink.dev/api/rest#failing-address-object
+         */
 		failingAddresses: Address[];
+		/**
+         * IP block being used
+         * @see https://lavalink.dev/api/rest#ip-block-object
+         */
 		ipBlock: {
+			/**
+             * Number of IPs in block
+             */
 			size: string;
+			/**
+             * Type of IP block
+             * @see https://lavalink.dev/api/rest#ip-block-type
+             */
 			type: string;
 		};
+		/**
+         * Current offset in the IP block
+         */
 		ipIndex: string;
+		/**
+         * Number of IP rotations
+         */
 		rotateIndex: string;
 	} | null;
 }
 
 export interface LavalinkPlayerVoice {
+	/**
+	 * Discord voice channel id
+	 */
 	channelId?: string;
+	// TODO: this value is not present in docs
 	connected?: boolean;
+	/**
+	 * Discord voice endpoint to connect to
+	 */
 	endpoint: string;
+	// TODO: this value is not present in docs
 	ping?: number;
+	/**
+	 * Discord voice session id to authenticate with
+	 */
 	sessionId: string;
+	/**
+	 * Discord voice token to authenticate with
+	 */
 	token: string;
 }
 
+/**
+ * Voice state of player
+ * @see https://lavalink.dev/api/rest.html#voice-state
+ */
 export type LavalinkPlayerVoiceOptions = Required<Omit<LavalinkPlayerVoice, "connected" | "ping">>;
 
+/**
+ * Represents a Lavalink player
+ * @see https://lavalink.dev/api/rest.html#player
+ */
 export interface LavalinkPlayer {
+	/**
+     * Filters used by the player
+     */
 	filters: FilterOptions;
+	/**
+     * Guild id of the player
+     */
 	guildId: string;
+	/**
+     * Whether the player is paused
+     */
 	paused: boolean;
+	/**
+     * Currently playing track
+     */
 	track?: Track;
+	/**
+     * Voice state of the player
+     */
 	voice: LavalinkPlayerVoice;
+	/**
+     * Volume of the player, range 0-1000, in percentage
+     */
 	volume: number;
 }
 
 export interface UpdatePlayerTrackOptions {
+	/**
+     * Base64 encoded track to play, `null` stops the current track
+     */
 	encoded?: string | null;
+	/**
+     * Identifier of the track to play
+     */
 	identifier?: string;
+	/**
+     * Additional track data to be sent back in the track object
+     * @see https://lavalink.dev/api/rest#track
+     */
 	userData?: unknown;
 }
 
+/**
+ * Options for updating/creating the player's track
+ * @see https://lavalink.dev/api/rest.html#update-player-track
+ */
 export interface UpdatePlayerOptions {
+	/**
+     * The track end time in milliseconds (must be > 0). null resets this if it was set previously
+     */
 	endTime?: number;
+	/**
+     * The new filters to apply, this will override all previously applied filters
+     */
 	filters?: FilterOptions;
+	/**
+     * Whether the player is paused
+     */
 	paused?: boolean;
+	/**
+     * Track position in milliseconds
+     */
 	position?: number;
+	/**
+     * Specification for a new track to load, as well as user data to set
+     */
 	track?: UpdatePlayerTrackOptions;
+	/**
+     * Information required for connecting to Discord
+     */
 	voice?: LavalinkPlayerVoiceOptions;
+	/**
+     * The player volume, in percentage, from 0 to 1000
+     */
 	volume?: number;
 }
 
+/**
+ * Options for updating/creating the player for a guild
+ */
 export interface UpdatePlayerInfo {
+	/**
+     * Discord guild id
+     */
 	guildId: string;
+	/**
+     * Whether to replace the current track with the new track, defaults to false
+     */
 	noReplace?: boolean;
+	/**
+     * Options for updating/creating the player
+     */
 	playerOptions: UpdatePlayerOptions;
 }
 
+/**
+ * Session information
+ * @see https://lavalink.dev/api/rest.html#update-session
+ */
 export interface SessionInfo {
 	resumingKey?: string;
+	/**
+     * The timeout in seconds (default is 60s)
+     */
 	timeout: number;
 }
 
