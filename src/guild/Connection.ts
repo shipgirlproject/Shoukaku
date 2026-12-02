@@ -9,20 +9,20 @@ import type { Shoukaku, VoiceChannelOptions } from "../Shoukaku.js";
  */
 export interface StateUpdatePartial {
 	/**
-     * Channel ID the state update is for
-     */
+	 * Channel ID the state update is for
+	 */
 	channel_id?: string;
 	/**
-     * Whether this user is locally deafened
-     */
+	 * Whether this user is locally deafened
+	 */
 	self_deaf: boolean;
 	/**
-     * Whether this user is locally muted
-     */
+	 * Whether this user is locally muted
+	 */
 	self_mute: boolean;
 	/**
-     * Session ID the state update is for
-     */
+	 * Session ID the state update is for
+	 */
 	session_id?: string;
 }
 
@@ -32,16 +32,16 @@ export interface StateUpdatePartial {
  */
 export interface ServerUpdate {
 	/**
-     * Voice server hostname
-     */
+	 * Voice server hostname
+	 */
 	endpoint: string;
 	/**
-     * Guild this voice server update is for
-     */
+	 * Guild this voice server update is for
+	 */
 	guild_id: string;
 	/**
-     * Voice connection token
-     */
+	 * Voice connection token
+	 */
 	token: string;
 }
 
