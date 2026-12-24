@@ -38,6 +38,7 @@
 	"scripts": {
 		"build": "pnpm build:check && tsdown",
 		"build:check": "tsc --noEmit",
+		"test": "pnpm build && node --test tests/",
 		"build:docs": "typedoc",
 		"fmt": "oxfmt .",
 		"fmt:check": "oxfmt --check",
@@ -65,5 +66,25 @@
 	"engines": {
 		"node": ">=22.9.0"
 	},
-	"packageManager": "pnpm@12.5.1"
+	"packageManager": "pnpm@12.5.1",
+	"overrides": {
+		"@angular-eslint/eslint-plugin": "npm:@favware/skip-dependency@latest",
+		"@angular-eslint/eslint-plugin-template": "npm:@favware/skip-dependency@latest",
+		"@angular-eslint/template-parser": "npm:@favware/skip-dependency@latest",
+		"@typescript-eslint/eslint-plugin": "npm:@favware/skip-dependency@latest",
+		"@typescript-eslint/parser": "npm:@favware/skip-dependency@latest",
+		"astro-eslint-parser": "npm:@favware/skip-dependency@latest",
+		"eslint": "npm:@favware/skip-dependency@latest",
+		"eslint-config-prettier": "npm:@favware/skip-dependency@latest",
+		"eslint-import-resolver-typescript": "npm:@favware/skip-dependency@latest",
+		"eslint-mdx": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-astro": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-cypress": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-import-x": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-mdx": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-rxjs": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-rxjs-angular": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-svelte3": "npm:@favware/skip-dependency@latest",
+		"eslint-plugin-vue": "npm:@favware/skip-dependency@latest"
+	}
 }
